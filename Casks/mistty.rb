@@ -13,13 +13,13 @@ cask "mistty" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Mistty.app"
   binary "#{appdir}/Mistty.app/Contents/MacOS/mistty-cli", target: "mistty-cli"
 
-  postflight do
-    system "/usr/bin/xattr", "-dr", "com.apple.quarantine", "#{appdir}/Mistty.app"
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Mistty.app"], must_succeed: false
   end
 
   zap trash: [
