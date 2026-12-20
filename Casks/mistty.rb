@@ -4,7 +4,7 @@ cask "mistty" do
 
   url "https://github.com/milch/mistty/releases/download/v#{version}/Mistty-v#{version}-arm64.zip"
   name "Mistty"
-  desc "Native macOS terminal built on Ghostty"
+  desc "Terminal emulator built on Ghostty"
   homepage "https://github.com/milch/mistty"
 
   livecheck do
@@ -22,10 +22,19 @@ cask "mistty" do
     run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Mistty.app"], must_succeed: false
   end
 
+  uninstall quit: "com.mistty.app"
+
   zap trash: [
     "~/Library/Application Support/com.mistty.app",
-    "~/Library/Preferences/com.mistty.app.plist",
     "~/Library/Caches/com.mistty.app",
+    "~/Library/Preferences/com.mistty.app.plist",
     "~/Library/Saved Application State/com.mistty.app.savedState",
   ]
+
+  caveats <<~EOS
+    In daemon mode, upgrades keep live sessions running.
+    Reopen Mistty to reconnect. The daemon updates on the next launch
+    after you close all sessions and quit the updated app.
+    Run mistty-cli version to compare the app and daemon versions.
+  EOS
 end
