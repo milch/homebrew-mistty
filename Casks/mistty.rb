@@ -1,6 +1,6 @@
 cask "mistty" do
-  version "0.16.0"
-  sha256 "b3e5e2ddae484648761127634b9dc887be10f46e729ab589d495fed38eb2db35"
+  version "0.16.1"
+  sha256 "ebb3d01c472b52ebf7d05bd07126990b6db94bbfb3232c7c356bcfb661f180d3"
 
   url "https://github.com/milch/mistty/releases/download/v#{version}/Mistty-v#{version}-arm64.zip"
   name "Mistty"
